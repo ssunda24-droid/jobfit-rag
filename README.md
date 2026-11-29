@@ -1,10 +1,10 @@
-# JobFit RAG
+# JobFit
 
-JobFit compares a resume with a job description and returns an evidence-based match report. It extracts requirements from the job description, finds relevant resume passages, classifies each requirement as **SUPPORTED**, **PARTIAL**, or **MISSING**, and calculates a deterministic match score.
+JobFit compares a resume with a job description and returns an evidence-based match report. It extracts requirements from the job description, finds relevant resume passages, classifies each requirement as **SUPPORTED**, **PARTIAL**, or **MISSING**, calculates a deterministic match score, and drafts resume-tailoring suggestions grounded in the uploaded resume.
 
 ## Current application architecture
 
-The current user interface is a React application. It sends the uploaded PDF and job description to a Python API. The API runs the existing retrieval and analysis pipeline and returns a score and requirement-level results. The Groq API key is used only on the Python backend.
+The current user interface is a React application. It sends the uploaded PDF and job description to a Python API. The API runs the retrieval and analysis pipeline and returns a score, a tailoring-availability flag, and requirement-level results. Resume passages are used internally to ground the analysis; they are not included in the API response or shown in the UI. The Groq API key is used only on the Python backend.
 
 ```mermaid
 flowchart LR
@@ -32,10 +32,18 @@ The app uses retrieval-augmented generation (RAG) to ground its comparison in th
 3. **Embed and index:** FastEmbed runs `all-MiniLM-L6-v2` using ONNX to turn resume chunks into vectors, which Chroma stores temporarily for retrieval.
 4. **Extract job requirements:** The job description is sent to the Groq LLM with the POML job analyzer prompt. Requirements are returned in four groups: technical skills, soft skills, experience requirements, and responsibilities.
 5. **Retrieve resume evidence:** For each requirement, the app retrieves the three most semantically relevant resume chunks. Experience requirements use the full resume text because dates and career history need broader context.
-6. **Analyze matches:** The Groq LLM receives requirements and their retrieved evidence in batches with the POML match analyzer prompt. It classifies each match as `SUPPORTED`, `PARTIAL`, or `MISSING` and explains its decision.
+6. **Analyze matches and draft suggestions:** The Groq LLM receives requirements and their retrieved evidence in batches with the POML match analyzer prompt. It classifies each match as `SUPPORTED`, `PARTIAL`, or `MISSING`, explains its decision, and suggests concise and detailed truthful bullets or conditional gap guidance.
 7. **Calculate the score:** Python assigns 1 point to `SUPPORTED`, 0.5 to `PARTIAL`, and 0 to `MISSING`, then converts the total to a percentage.
 
 The retrieval index is discarded after the response is produced; resume chunks are not kept in a persistent database by this API. The first request downloads the embedding model.
+
+## User experience
+
+- The match report includes a **What matters for this role** section, grouping job requirements by category and showing whether each is supported, partially supported, or not found in the resume.
+- **Tailor your resume** provides concise and detailed editable bullet drafts for supported or partially supported requirements. Users can copy drafts and mark each suggestion accepted or skipped while editing their resume.
+- Missing requirements receive conditional guidance and separately flagged keywords. The UI reminds users to include a skill or experience only when it is genuine.
+- A 25% match threshold prevents tailoring when the resume has very little overlap with the job. In that case, the UI recommends considering a closer-fit role, and the API omits the tailoring content.
+- The UI uses larger text and stronger text contrast for easier reading. It does not show extracted resume excerpts, and there is no separate edit checklist.
 
 ## Deployment challenge and design choice
 
@@ -158,7 +166,9 @@ Accepts `multipart/form-data` with these fields:
 - `resume`: PDF file, up to 10 MB
 - `job_description`: job description text
 
-Returns a JSON object with `score` and `results`. Each result includes its category, requirement, match status, explanation, and retrieved resume evidence. Detailed server errors are written to the API terminal; the browser receives a generic error message.
+Returns a JSON object with `score`, `tailoring_available`, and `results`. Each result includes its category, requirement, match status, explanation, recommended resume section, concise and detailed bullet drafts, conditional gap guidance, and missing keyword phrases. When `tailoring_available` is false (overall score below 25%), the tailoring fields are empty. Retrieved resume passages are used internally for analysis and are not included in the response.
+
+Resume text and job requirements are sent to Groq for analysis. JobFit does not save uploaded files or the temporary retrieval index after the request finishes.
 
 ## Deploy
 

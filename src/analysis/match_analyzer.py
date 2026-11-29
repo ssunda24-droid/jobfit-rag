@@ -84,5 +84,13 @@ def analyze_matches(items):
         match = matches_by_id.get(index)
         if match is None:
             match = analyze_match(requirement, "\n\n".join(chunks))
-        matches.append({"status": match["status"], "explanation": match["explanation"]})
+        matches.append({
+            "status": match["status"],
+            "explanation": match["explanation"],
+            "concise_bullet": match["concise_bullet"],
+            "detailed_bullet": match["detailed_bullet"],
+            "gap_guidance": match["gap_guidance"],
+            "missing_keywords": match["missing_keywords"],
+            "target_section": match["target_section"],
+        })
     return matches

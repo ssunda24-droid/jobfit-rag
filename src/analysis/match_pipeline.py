@@ -35,7 +35,11 @@ def analyze_requirements(requirements, keyword_index, resume_documents):
             "requirement": item["requirement"],
             "status": match["status"],
             "explanation": match["explanation"],
-            "evidence": "\n\n".join(item["chunks"]),
+            "concise_bullet": match["concise_bullet"],
+            "detailed_bullet": match["detailed_bullet"],
+            "gap_guidance": match["gap_guidance"],
+            "missing_keywords": match["missing_keywords"],
+            "target_section": match["target_section"],
         })
 
     total_requirements = len(results)

@@ -16,6 +16,7 @@ from src.retrieval.vector_store import create_semantic_index
 
 app = FastAPI(title="JobFit API")
 logger = logging.getLogger(__name__)
+MIN_TAILORING_MATCH_SCORE = 25
 
 frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
 app.add_middleware(
@@ -69,7 +70,19 @@ def analyze_resume(
                 resume_documents,
             )
 
-        return {"score": score, "results": results}
+        tailoring_available = score >= MIN_TAILORING_MATCH_SCORE
+        if not tailoring_available:
+            for result in results:
+                result["concise_bullet"] = ""
+                result["detailed_bullet"] = ""
+                result["gap_guidance"] = ""
+                result["missing_keywords"] = []
+
+        return {
+            "score": score,
+            "results": results,
+            "tailoring_available": tailoring_available,
+        }
     except HTTPException:
         raise
     except RateLimitError as exc:
