@@ -32,6 +32,16 @@ def _render_messages(prompt_path, context):
     return messages
 
 
+def _normalize_target_section(match):
+    """Map common model label variants to the UI's canonical section names."""
+    section = match.get("target_section", "General").strip()
+    if section.lower() in {"technical skills", "technical skill"}:
+        section = "Skills"
+    if section not in {"Summary", "Experience", "Projects", "Skills", "Education", "General"}:
+        section = "General"
+    return {**match, "target_section": section}
+
+
 def analyze_match(requirement: str, resume_evidence: str):
     messages = _render_messages(
         "src/prompts/match_analyzer.poml",
@@ -44,7 +54,7 @@ def analyze_match(requirement: str, resume_evidence: str):
     response = invoke_with_rate_limit_retry(structured_llm, messages)
     if not response.content:
         raise ValueError("Groq returned an empty match-analysis response.")
-    return json.loads(response.content)
+    return _normalize_target_section(json.loads(response.content))
 
 
 def analyze_matches(items):
@@ -84,6 +94,7 @@ def analyze_matches(items):
         match = matches_by_id.get(index)
         if match is None:
             match = analyze_match(requirement, "\n\n".join(chunks))
+        match = _normalize_target_section(match)
         matches.append({
             "status": match["status"],
             "explanation": match["explanation"],

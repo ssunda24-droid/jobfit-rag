@@ -41,7 +41,7 @@ MATCH_RESPONSE_FORMAT = {
                 "missing_keywords": {"type": "array", "items": {"type": "string"}},
                 "target_section": {
                     "type": "string",
-                    "enum": ["Summary", "Experience", "Projects", "Skills", "Education", "General"],
+                    "enum": ["Summary", "Experience", "Projects", "Skills", "Technical Skills", "Education", "General"],
                 },
             },
             "required": [
@@ -78,7 +78,7 @@ BATCH_MATCH_RESPONSE_FORMAT = {
                             "missing_keywords": {"type": "array", "items": {"type": "string"}},
                             "target_section": {
                                 "type": "string",
-                                "enum": ["Summary", "Experience", "Projects", "Skills", "Education", "General"],
+                                "enum": ["Summary", "Experience", "Projects", "Skills", "Technical Skills", "Education", "General"],
                             },
                         },
                         "required": [

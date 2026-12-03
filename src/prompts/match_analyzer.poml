@@ -53,7 +53,7 @@
     - For SUPPORTED and PARTIAL, return two bullet versions using only facts explicitly present in the evidence: concise_bullet (18 words or fewer) and detailed_bullet (35 words or fewer). Preserve the original meaning. Do not add tools, scope, dates, employers, outcomes, or metrics that are not stated. Keep gap_guidance empty for these statuses.
     - For MISSING, leave concise_bullet and detailed_bullet empty. Give brief conditional advice in gap_guidance: add a concrete example only if the candidate genuinely has that experience; otherwise leave it out.
     - missing_keywords must list only important skill or qualification phrases stated in the job requirement but not supported by the supplied resume evidence. Do not list generic words or whole responsibilities; return at most five phrases. For SUPPORTED, return an empty array.
-    - Assign the suggestion to the most appropriate existing resume section: Summary, Experience, Projects, Skills, Education, or General. Use Projects for academic or personal projects, Experience for employment or internships, Skills when a skill is stated without a specific example, Education for education or certifications, Summary for broad positioning, and General only when no section is a clear fit.
+    - Assign the suggestion to the most appropriate existing resume section. Use exactly one of these labels: Summary, Experience, Projects, Skills, Education, or General. For skill-list content, return Skills (never "Technical Skills"). Use Projects for academic or personal projects, Experience for employment or internships, Education for education or certifications, Summary for broad positioning, and General only when no section is a clear fit.
 
     <h>Output Format</h>
 

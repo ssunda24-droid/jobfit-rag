@@ -8,7 +8,7 @@
 
     For MISSING requirements, leave concise_bullet and detailed_bullet empty. Give brief conditional guidance in gap_guidance: add a concrete example only if the candidate genuinely has that experience; otherwise leave it out. missing_keywords must list only important skill or qualification phrases stated in the job requirement but not supported by the supplied resume evidence. Do not list generic words or entire responsibilities; return at most five phrases. For SUPPORTED, missing_keywords must be an empty array.
 
-    Assign each suggestion to the most appropriate existing resume section: Summary, Experience, Projects, Skills, Education, or General. Use Projects for evidence from academic or personal projects, Experience for employment or internships, Skills for a skill stated without a specific example, Education for education or certifications, Summary for broad positioning, and General only when no section is a clear fit. Return one match for every numbered requirement, preserving its number as id, and follow the required JSON schema exactly.
+    Assign each suggestion to the most appropriate existing resume section. Use exactly one of these labels: Summary, Experience, Projects, Skills, Education, or General. For skill-list content, return Skills (never "Technical Skills"). Use Projects for evidence from academic or personal projects, Experience for employment or internships, Education for education or certifications, Summary for broad positioning, and General only when no section is a clear fit. Return one match for every numbered requirement, preserving its number as id, and follow the required JSON schema exactly.
   </system-msg>
   <human-msg>
     Requirements:
