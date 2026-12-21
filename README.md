@@ -2,6 +2,8 @@
 
 JobFit compares a resume with a job description and returns an evidence-based match report. It extracts requirements from the job description, finds relevant resume passages, classifies each requirement as **SUPPORTED**, **PARTIAL**, or **MISSING**, calculates a deterministic match score, and drafts resume-tailoring suggestions grounded in the uploaded resume.
 
+Working deployed Link: https://jobfit-rag-omega.vercel.app/
+
 ## Current application architecture
 
 The current user interface is a React application. It sends the uploaded PDF and job description to a Python API. The API runs the retrieval and analysis pipeline and returns a score, a tailoring-availability flag, and requirement-level results. Resume passages are used internally to ground the analysis; they are not included in the API response or shown in the UI. The Groq API key is used only on the Python backend.
