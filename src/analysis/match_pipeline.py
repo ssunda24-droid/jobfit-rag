@@ -1,4 +1,5 @@
 from src.analysis.match_analyzer import analyze_matches
+from src.analysis.scoring import calculate_score
 from src.retrieval.retriever import retrieve_resume_evidence
 
 BATCH_SIZE = 10
@@ -42,12 +43,5 @@ def analyze_requirements(requirements, keyword_index, resume_documents):
             "target_section": match["target_section"],
         })
 
-    total_requirements = len(results)
-    supported = sum(result["status"] == "SUPPORTED" for result in results)
-    partial = sum(result["status"] == "PARTIAL" for result in results)
-    score = (
-        (supported + 0.5 * partial) / total_requirements * 100
-        if total_requirements
-        else 0
-    )
+    score = calculate_score([result["status"] for result in results])
     return results, score

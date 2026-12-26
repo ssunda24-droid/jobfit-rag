@@ -82,7 +82,8 @@ jobfit_rag/
 │   ├── analysis/
 │   │   ├── job_analyzer.py
 │   │   ├── match_analyzer.py
-│   │   └── match_pipeline.py
+│   │   ├── match_pipeline.py
+│   │   └── scoring.py
 │   ├── ingestion/
 │   │   ├── chunker.py
 │   │   └── pdf_loader.py
@@ -93,6 +94,7 @@ jobfit_rag/
 │       ├── retriever.py
 │       └── vector_store.py
 ├── test_prompt_injection.py     # Fake attack resume check
+├── test_scoring.py             # Score calculation tests
 ├── requirements.txt
 ├── requirements-render.txt
 ├── requirements-semantic-local.txt
@@ -204,6 +206,12 @@ Score = (SUPPORTED + 0.5 × PARTIAL) / Total requirements × 100
 ```
 
 The score is a summary of the analyzed requirements, not a hiring decision. A missing match may mean the experience is absent from the resume or simply not stated clearly.
+
+The calculation lives in `src/analysis/scoring.py`. Run its tests from the project root (no API key needed):
+
+```bash
+python -m unittest test_scoring -v
+```
 
 ## Prompt injection protection
 
