@@ -1,4 +1,5 @@
 import json
+import re
 
 import poml
 from dotenv import load_dotenv
@@ -21,7 +22,20 @@ llm = ChatGroq(
 )
 
 
+RESUME_START = "<<<RESUME_START>>>"
+RESUME_END = "<<<RESUME_END>>>"
+_FORGED_MARKER = re.compile(r"<+\s*RESUME[\s_]*(?:START|END)\s*>+", re.IGNORECASE)
+
+
+def _wrap_resume(text):
+    """Mark resume text as untrusted data, neutralizing any forged markers in it."""
+    # Substitute text rather than deleting, so nested markers cannot re-form.
+    safe_text = _FORGED_MARKER.sub("[marker removed]", text)
+    return f"{RESUME_START}\n{safe_text}\n{RESUME_END}"
+
+
 def _render_messages(prompt_path, context):
+    context = {**context, "resume_start": RESUME_START, "resume_end": RESUME_END}
     rendered = json.loads(poml.poml(prompt_path, context=context, format="raw"))
     messages = []
     for message in rendered["messages"]:
@@ -45,7 +59,7 @@ def _normalize_target_section(match):
 def analyze_match(requirement: str, resume_evidence: str):
     messages = _render_messages(
         "src/prompts/match_analyzer.poml",
-        {"requirement": requirement, "resume_evidence": resume_evidence},
+        {"requirement": requirement, "resume_evidence": _wrap_resume(resume_evidence)},
     )
     structured_llm = llm.bind(
         response_format=MATCH_RESPONSE_FORMAT,
@@ -77,7 +91,7 @@ def analyze_matches(items):
     )
     messages = _render_messages(
         "src/prompts/match_batch_analyzer.poml",
-        {"requirements": requirements_text, "resume_evidence": evidence_text},
+        {"requirements": requirements_text, "resume_evidence": _wrap_resume(evidence_text)},
     )
     structured_llm = llm.bind(
         response_format=BATCH_MATCH_RESPONSE_FORMAT,
