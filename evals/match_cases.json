@@ -1,0 +1,50 @@
+[
+  {
+    "name": "frontend",
+    "resume": "Jordan Sample\nSkills: JavaScript, React, HTML, CSS, Jest, Git, GraphQL\nExperience\nFrontend Developer, Northwind Portal, January 2021 - January 2024\n- Built 25 reusable React components in JavaScript for a customer portal.\n- Wrote unit tests with Jest and React Testing Library.\n- Improved page load time by 30% by splitting bundles.\n- Presented completed features to product managers every two weeks.\nEducation\nBachelor of Science in Computer Science, 2020",
+    "cases": [
+      {"requirement": "Experience building user interfaces with React", "expected": "SUPPORTED", "why": "Built 25 React components at work"},
+      {"requirement": "Proficiency in TypeScript", "expected": "PARTIAL", "why": "JavaScript is related but not the same"},
+      {"requirement": "5+ years of professional frontend development experience", "expected": "PARTIAL", "why": "Only 3 of 5 years"},
+      {"requirement": "Experience writing unit tests for frontend code", "expected": "SUPPORTED", "why": "Jest and React Testing Library"},
+      {"requirement": "Bachelor's degree in Computer Science or a related field", "expected": "SUPPORTED", "why": "Exact degree"},
+      {"requirement": "Hands-on experience with Kubernetes", "expected": "MISSING", "why": "Nothing related"},
+      {"requirement": "Production experience designing GraphQL APIs", "expected": "PARTIAL", "why": "GraphQL is listed as a skill but no use is shown"},
+      {"requirement": "Experience optimizing web performance", "expected": "SUPPORTED", "why": "Improved load time by 30%"},
+      {"requirement": "Experience managing direct reports", "expected": "MISSING", "why": "No people management"},
+      {"requirement": "Fluency in Spanish", "expected": "MISSING", "why": "No languages mentioned"}
+    ]
+  },
+  {
+    "name": "data",
+    "resume": "Casey Sample\nSkills: Python, SQL, PostgreSQL, Pandas, Tableau\nExperience\nData Analyst, Harbor Retail, March 2019 - March 2024\n- Wrote SQL queries in PostgreSQL to analyze sales across 40 stores.\n- Automated weekly reports with Python and Pandas, saving 6 hours a week.\n- Built Tableau dashboards used by regional managers.\n- Trained 3 new analysts on reporting tools.\nProjects\nChurn model (personal project): trained a logistic regression model with scikit-learn on a public dataset.\nEducation\nBachelor of Arts in Economics, 2018",
+    "cases": [
+      {"requirement": "Strong SQL skills", "expected": "SUPPORTED", "why": "SQL used at work"},
+      {"requirement": "3+ years of data analysis experience", "expected": "SUPPORTED", "why": "5 years as a data analyst"},
+      {"requirement": "Experience deploying machine learning models to production", "expected": "PARTIAL", "why": "Trained a model, but only in a personal project and never deployed"},
+      {"requirement": "Experience creating dashboards in Power BI", "expected": "PARTIAL", "why": "Dashboards, but in Tableau"},
+      {"requirement": "Master's degree in Statistics", "expected": "PARTIAL", "why": "Has a degree, but a lower one in a different field"},
+      {"requirement": "Experience automating reports with Python", "expected": "SUPPORTED", "why": "Stated directly"},
+      {"requirement": "Active AWS certification", "expected": "MISSING", "why": "No cloud or certification"},
+      {"requirement": "Experience mentoring or training colleagues", "expected": "SUPPORTED", "why": "Trained 3 analysts"},
+      {"requirement": "Experience with Java and Spring Boot", "expected": "MISSING", "why": "Python is not meaningful evidence of Java and Spring Boot"},
+      {"requirement": "Mobile app development for iOS", "expected": "MISSING", "why": "Nothing related"}
+    ]
+  },
+  {
+    "name": "backend",
+    "resume": "Riley Sample\nSkills: Java, Spring Boot, MySQL, Docker, AWS EC2, AWS S3\nExperience\nSoftware Engineer, Lumen Logistics, June 2022 - June 2024\n- Developed 12 REST endpoints with Java and Spring Boot for shipment tracking.\n- Packaged services in Docker containers and hosted them on AWS EC2.\n- Fixed production incidents as part of an on-call rotation.\nIntern, Lumen Logistics, June 2021 - August 2021\n- Assisted a senior engineer with migrating a MySQL database.\nEducation\nBachelor of Science in Software Engineering, 2022",
+    "cases": [
+      {"requirement": "Experience developing REST APIs", "expected": "SUPPORTED", "why": "12 REST endpoints"},
+      {"requirement": "Experience with containerization using Docker", "expected": "SUPPORTED", "why": "Stated directly"},
+      {"requirement": "Experience orchestrating containers with Kubernetes", "expected": "PARTIAL", "why": "Docker is related but is not orchestration"},
+      {"requirement": "Experience with Microsoft Azure", "expected": "PARTIAL", "why": "Cloud experience, but on AWS"},
+      {"requirement": "Led large-scale database migrations", "expected": "PARTIAL", "why": "Assisted with one, did not lead"},
+      {"requirement": "Experience responding to production incidents", "expected": "SUPPORTED", "why": "On-call rotation"},
+      {"requirement": "At least 4 years of software engineering experience", "expected": "PARTIAL", "why": "About 2 years plus an internship"},
+      {"requirement": "Experience with React or Angular", "expected": "MISSING", "why": "No frontend work"},
+      {"requirement": "Active security clearance", "expected": "MISSING", "why": "Not mentioned"},
+      {"requirement": "Graphic design skills in Adobe Photoshop", "expected": "MISSING", "why": "Nothing related"}
+    ]
+  }
+]

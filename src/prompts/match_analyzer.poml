@@ -46,7 +46,27 @@
     - Do not invent experience.
     - Do not treat similar technologies as identical.
     - For example, JavaScript does not automatically mean TypeScript.
-    - If evidence is related but insufficient, use PARTIAL.
+    - First fill related_evidence with the closest genuine resume fact, or "none". Related facts
+      include: some but not all of the required years in the same kind of work; a different tool or
+      platform that does the same job as the required one (for example, Vue when Svelte is
+      required); the required skill listed without the required depth or use; helping with work the
+      requirement expects the candidate to lead or own; a lower or different credential in the same
+      line of study or certification.
+    - Do not only search for the exact name in the requirement. When it names a tool, platform,
+      language, degree, or certification, work out what kind of thing it is, then look for anything
+      of the same kind or a direct building block of it in the resume. Write "none" only after that
+      second look.
+    - For wording such as "strong" or "proficient", clear use of the skill at work is enough for
+      SUPPORTED.
+    - General ability, being in the same industry, or a loosely connected task is not related:
+      write "none".
+    - Then choose the status. Use PARTIAL when related_evidence names a related fact that does not
+      fully meet the requirement, even though the exact tool, number of years, or level is absent.
+      Use MISSING only when related_evidence is "none".
+    - A different tool, platform, language, degree, or certification of the same kind is always
+      PARTIAL, never SUPPORTED.
+    - For PARTIAL, explain what is present and what is lacking. Bullets must describe only what is
+      present, never the lacking part.
     - Keep the explanation concise.
     - Quote or reference specific evidence when possible.
 
@@ -64,6 +84,7 @@
     Use exactly this structure:
 
     {
+      "related_evidence": "Closest resume fact, or none.",
       "status": "SUPPORTED",
       "explanation": "Short explanation based only on the resume evidence.",
       "concise_bullet": "Short truthful bullet or empty for MISSING.",

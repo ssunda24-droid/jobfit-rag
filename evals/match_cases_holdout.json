@@ -1,0 +1,50 @@
+[
+  {
+    "name": "marketing",
+    "resume": "Morgan Sample\nSkills: Google Analytics, Mailchimp, Canva, Microsoft Excel\nExperience\nMarketing Coordinator, Bright Bakery, May 2021 - May 2023\n- Wrote and sent weekly email campaigns in Mailchimp to 8,000 subscribers.\n- Tracked website traffic in Google Analytics and shared monthly reports.\n- Helped the marketing manager plan a $20,000 annual budget.\n- Designed social media graphics in Canva.\nEducation\nAssociate degree in Business, 2021",
+    "cases": [
+      {"requirement": "Experience running email marketing campaigns", "expected": "SUPPORTED", "why": "Weekly campaigns in Mailchimp"},
+      {"requirement": "Experience with web analytics tools", "expected": "SUPPORTED", "why": "Google Analytics"},
+      {"requirement": "Experience creating social media graphics", "expected": "SUPPORTED", "why": "Stated directly"},
+      {"requirement": "Experience with HubSpot email automation", "expected": "PARTIAL", "why": "Email campaigns, but in Mailchimp"},
+      {"requirement": "Owned a marketing budget", "expected": "PARTIAL", "why": "Helped plan one, did not own it"},
+      {"requirement": "Minimum 4 years of marketing experience", "expected": "PARTIAL", "why": "2 of 4 years"},
+      {"requirement": "Bachelor's degree in Marketing or Business", "expected": "PARTIAL", "why": "Associate degree in Business"},
+      {"requirement": "Experience programming in C++", "expected": "MISSING", "why": "Nothing related"},
+      {"requirement": "Valid commercial driver's license", "expected": "MISSING", "why": "Not mentioned"},
+      {"requirement": "Experience negotiating enterprise sales contracts", "expected": "MISSING", "why": "Near miss: marketing work is not contract sales"}
+    ]
+  },
+  {
+    "name": "support",
+    "resume": "Taylor Sample\nSkills: Zendesk, Windows, Active Directory, Bash\nExperience\nIT Support Specialist, Cedar Clinic, February 2020 - February 2024\n- Resolved about 30 support tickets a week in Zendesk.\n- Created and disabled user accounts in Active Directory.\n- Wrote Bash scripts to back up shared folders.\n- Wrote setup guides for new employees.\nEducation\nCompTIA A+ certification, 2020",
+    "cases": [
+      {"requirement": "Experience with a ticketing system", "expected": "SUPPORTED", "why": "Zendesk"},
+      {"requirement": "3+ years of IT support experience", "expected": "SUPPORTED", "why": "4 years"},
+      {"requirement": "Experience writing user documentation", "expected": "SUPPORTED", "why": "Setup guides"},
+      {"requirement": "User account administration in Active Directory", "expected": "SUPPORTED", "why": "Stated directly"},
+      {"requirement": "Experience with PowerShell scripting", "expected": "PARTIAL", "why": "Scripting, but in Bash"},
+      {"requirement": "Experience with ServiceNow", "expected": "PARTIAL", "why": "Same kind of tool, but Zendesk"},
+      {"requirement": "CompTIA Security+ certification", "expected": "PARTIAL", "why": "Has a different, lower CompTIA certification"},
+      {"requirement": "Experience training neural networks", "expected": "MISSING", "why": "Nothing related"},
+      {"requirement": "Experience with financial auditing", "expected": "MISSING", "why": "Nothing related"},
+      {"requirement": "Experience developing Android apps in Kotlin", "expected": "MISSING", "why": "Near miss: Bash scripts are not app development"}
+    ]
+  },
+  {
+    "name": "devops",
+    "resume": "Avery Sample\nSkills: Terraform, GitHub Actions, Python, Google Cloud, Redis\nExperience\nDevOps Engineer, Pine Media, April 2021 - April 2024\n- Built CI/CD pipelines in GitHub Actions for 15 services.\n- Managed Google Cloud infrastructure with Terraform.\n- Wrote Python scripts to rotate credentials.\n- Reviewed pull requests from two junior engineers.\nEducation\nBachelor of Science in Information Technology, 2021",
+    "cases": [
+      {"requirement": "Experience building CI/CD pipelines", "expected": "SUPPORTED", "why": "Pipelines for 15 services"},
+      {"requirement": "Infrastructure as code with Terraform", "expected": "SUPPORTED", "why": "Stated directly"},
+      {"requirement": "Scripting experience in Python", "expected": "SUPPORTED", "why": "Stated directly"},
+      {"requirement": "Experience with Jenkins", "expected": "PARTIAL", "why": "CI/CD, but in GitHub Actions"},
+      {"requirement": "7+ years of DevOps experience", "expected": "PARTIAL", "why": "3 of 7 years"},
+      {"requirement": "Production experience operating Redis clusters", "expected": "PARTIAL", "why": "Redis is listed as a skill but no use is shown"},
+      {"requirement": "Formal people management experience", "expected": "MISSING", "why": "Near miss: reviewing pull requests is not managing people"},
+      {"requirement": "Experience with user interface design in Figma", "expected": "MISSING", "why": "Nothing related"},
+      {"requirement": "Fluency in German", "expected": "MISSING", "why": "Not mentioned"},
+      {"requirement": "Experience with embedded firmware development", "expected": "MISSING", "why": "Near miss: Python scripting is not firmware"}
+    ]
+  }
+]

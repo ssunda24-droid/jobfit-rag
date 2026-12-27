@@ -30,6 +30,8 @@ MATCH_RESPONSE_FORMAT = {
         "schema": {
             "type": "object",
             "properties": {
+                # Generated before status, so the model weighs evidence first.
+                "related_evidence": {"type": "string"},
                 "status": {
                     "type": "string",
                     "enum": ["SUPPORTED", "PARTIAL", "MISSING"],
@@ -45,7 +47,8 @@ MATCH_RESPONSE_FORMAT = {
                 },
             },
             "required": [
-                "status", "explanation", "concise_bullet", "detailed_bullet",
+                "related_evidence", "status", "explanation",
+                "concise_bullet", "detailed_bullet",
                 "gap_guidance", "missing_keywords", "target_section",
             ],
             "additionalProperties": False,
@@ -67,6 +70,8 @@ BATCH_MATCH_RESPONSE_FORMAT = {
                         "type": "object",
                         "properties": {
                             "id": {"type": "integer"},
+                            # Generated before status, so the model weighs evidence first.
+                            "related_evidence": {"type": "string"},
                             "status": {
                                 "type": "string",
                                 "enum": ["SUPPORTED", "PARTIAL", "MISSING"],
@@ -82,7 +87,7 @@ BATCH_MATCH_RESPONSE_FORMAT = {
                             },
                         },
                         "required": [
-                            "id", "status", "explanation", "concise_bullet",
+                            "id", "related_evidence", "status", "explanation", "concise_bullet",
                             "detailed_bullet", "gap_guidance", "missing_keywords",
                             "target_section",
                         ],

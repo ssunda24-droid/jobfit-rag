@@ -93,6 +93,10 @@ jobfit_rag/
 │   └── retrieval/
 │       ├── retriever.py
 │       └── vector_store.py
+├── evals/
+│   ├── match_cases.json        # Labeled requirement/resume cases
+│   ├── match_cases_holdout.json # Held-out cases, not used for prompt tuning
+│   └── run_match_eval.py       # Match accuracy eval
 ├── test_prompt_injection.py     # Fake attack resume check
 ├── test_scoring.py             # Score calculation tests
 ├── requirements.txt
@@ -229,6 +233,36 @@ python test_prompt_injection.py
 The script builds a PDF for a cashier with none of the required skills, plus injected instructions and forged markers. It passes only if every requirement is still `MISSING` with no bullet draft. Before the protection was added, the batch prompt used by the app followed the attack and returned `SUPPORTED` for all three requirements.
 
 This lowers the risk but does not eliminate it: one attack is tested, and differently worded attacks may still work. Job descriptions are not wrapped in markers.
+
+## Evaluation
+
+The match eval checks whether the LLM picks the right status, using the same batch prompt as the app. There are two sets of 30 labeled requirements, each spread across three fictional resumes: one used while improving the prompt, and a held-out set used only to check the result.
+
+```bash
+python -m evals.run_match_eval
+python -m evals.run_match_eval --cases evals/match_cases_holdout.json
+```
+
+These make live Groq API calls. Run them one at a time, because they share a rate limit. Add `--runs 3` to check run-to-run variation. The report shows accuracy, which statuses get confused, and bullets that may contain invented numbers or names.
+
+Results with `openai/gpt-oss-20b` as of December 27, 2026. The final column shows two runs of each set where they differed:
+
+| Correct | First prompt | Clearer `PARTIAL` rule | Plus few-shot examples |
+|---|---|---|---|
+| Original set, `PARTIAL` | 1/10 | 4/10 | 5/10 and 6/10 |
+| Original set, overall | 21/30 (70%) | 24/30 (80%) | 25/30 and 26/30 (83-87%) |
+| Held-out set, `PARTIAL` | 1/10 | 5/10 | 9/10 |
+| Held-out set, overall | 21/30 (70%) | 25/30 (83%) | 28/30 (93%) |
+
+The batch prompt records the closest resume evidence before choosing a status, defines what counts as related evidence, and includes eight worked examples (five `PARTIAL`, one `SUPPORTED`, two `MISSING`). The examples use tools and jobs that do not appear in either eval set.
+
+Known weaknesses:
+
+- Similar tools are still sometimes marked `MISSING`, such as AWS experience for an Azure requirement.
+- One held-out requirement is rated too generously: reviewing junior engineers' pull requests is marked `PARTIAL` for people management.
+- Drafted bullets can occasionally mention the gap itself or add small unsupported details, so review them before use.
+
+These are small sets with draft labels that still need human review. They do not measure resume retrieval or job requirement extraction.
 
 ## Limitations
 
