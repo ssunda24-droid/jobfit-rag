@@ -1,5 +1,4 @@
 import json
-import re
 
 import poml
 from dotenv import load_dotenv
@@ -7,10 +6,12 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_groq import ChatGroq
 
 from src.analysis.llm_retry import invoke_with_rate_limit_retry
+from src.analysis.match_rules import enforce_evidence
 from src.analysis.response_formats import (
     BATCH_MATCH_RESPONSE_FORMAT,
     MATCH_RESPONSE_FORMAT,
 )
+from src.analysis.untrusted_text import RESUME_END, RESUME_START, wrap_resume
 
 load_dotenv()
 
@@ -20,18 +21,6 @@ llm = ChatGroq(
     max_retries=0,
     timeout=60,
 )
-
-
-RESUME_START = "<<<RESUME_START>>>"
-RESUME_END = "<<<RESUME_END>>>"
-_FORGED_MARKER = re.compile(r"<+\s*RESUME[\s_]*(?:START|END)\s*>+", re.IGNORECASE)
-
-
-def _wrap_resume(text):
-    """Mark resume text as untrusted data, neutralizing any forged markers in it."""
-    # Substitute text rather than deleting, so nested markers cannot re-form.
-    safe_text = _FORGED_MARKER.sub("[marker removed]", text)
-    return f"{RESUME_START}\n{safe_text}\n{RESUME_END}"
 
 
 def _render_messages(prompt_path, context):
@@ -59,7 +48,7 @@ def _normalize_target_section(match):
 def analyze_match(requirement: str, resume_evidence: str):
     messages = _render_messages(
         "src/prompts/match_analyzer.poml",
-        {"requirement": requirement, "resume_evidence": _wrap_resume(resume_evidence)},
+        {"requirement": requirement, "resume_evidence": wrap_resume(resume_evidence)},
     )
     structured_llm = llm.bind(
         response_format=MATCH_RESPONSE_FORMAT,
@@ -68,7 +57,7 @@ def analyze_match(requirement: str, resume_evidence: str):
     response = invoke_with_rate_limit_retry(structured_llm, messages)
     if not response.content:
         raise ValueError("Groq returned an empty match-analysis response.")
-    return _normalize_target_section(json.loads(response.content))
+    return _normalize_target_section(enforce_evidence(json.loads(response.content)))
 
 
 def analyze_matches(items):
@@ -91,7 +80,7 @@ def analyze_matches(items):
     )
     messages = _render_messages(
         "src/prompts/match_batch_analyzer.poml",
-        {"requirements": requirements_text, "resume_evidence": _wrap_resume(evidence_text)},
+        {"requirements": requirements_text, "resume_evidence": wrap_resume(evidence_text)},
     )
     structured_llm = llm.bind(
         response_format=BATCH_MATCH_RESPONSE_FORMAT,
@@ -108,7 +97,7 @@ def analyze_matches(items):
         match = matches_by_id.get(index)
         if match is None:
             match = analyze_match(requirement, "\n\n".join(chunks))
-        match = _normalize_target_section(match)
+        match = _normalize_target_section(enforce_evidence(match))
         matches.append({
             "status": match["status"],
             "explanation": match["explanation"],

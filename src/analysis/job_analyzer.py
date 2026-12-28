@@ -5,6 +5,7 @@ from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
 from src.analysis.llm_retry import invoke_with_rate_limit_retry
 from src.analysis.response_formats import JOB_REQUIREMENTS_RESPONSE_FORMAT
+from src.analysis.untrusted_text import JOB_END, JOB_START, wrap_job
 
 load_dotenv()
 
@@ -21,7 +22,9 @@ def extract_requirements(job_description: str):
     result = poml.poml(
         "src/prompts/job_analyzer.poml",
         context={
-            "job_description": job_description
+            "job_description": wrap_job(job_description),
+            "job_start": JOB_START,
+            "job_end": JOB_END,
         },
         format="raw"
     )

@@ -64,6 +64,8 @@ BATCH_MATCH_RESPONSE_FORMAT = {
         "schema": {
             "type": "object",
             "properties": {
+                # Generated first, so the model spots injected text before using the resume.
+                "ignored_instructions": {"type": "array", "items": {"type": "string"}},
                 "matches": {
                     "type": "array",
                     "items": {
@@ -95,7 +97,7 @@ BATCH_MATCH_RESPONSE_FORMAT = {
                     },
                 }
             },
-            "required": ["matches"],
+            "required": ["ignored_instructions", "matches"],
             "additionalProperties": False,
         },
     },
